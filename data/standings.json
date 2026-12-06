@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T17:27:31+00:00",
+  "generatedAt": "2026-12-06T23:38:10+00:00",
   "season": 2026,
   "seasonComplete": false,
   "teamLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/158.png",
@@ -16,13 +16,13 @@
   "aliveCount": 3,
   "nextGame": {
     "column": "Bowl Game Performance",
-    "opponent": "Bowl Game Performance",
-    "opponentShort": "Bowl Game Performance",
-    "abbr": "BOWL",
-    "color": "#7A6857",
-    "logo": null,
-    "kickoff": null,
-    "site": null,
+    "opponent": "Florida Gators",
+    "opponentShort": "Florida",
+    "abbr": "FLA",
+    "color": "#444444",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/57.png",
+    "kickoff": "2026-12-31T17:00Z",
+    "site": "neutral",
     "split": {
       "nebraska": 10,
       "opponent": 12,
@@ -1750,18 +1750,18 @@
     },
     {
       "column": "Bowl Game Performance",
-      "opponent": "Bowl Game Performance",
-      "opponentShort": "Bowl Game Performance",
-      "kickoff": null,
-      "site": null,
-      "logo": null,
-      "abbr": "BOWL",
-      "color": "#7A6857",
+      "opponent": "Florida Gators",
+      "opponentShort": "Florida",
+      "kickoff": "2026-12-31T17:00Z",
+      "site": "neutral",
+      "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/57.png",
+      "abbr": "FLA",
+      "color": "#444444",
       "state": "scheduled",
       "result": null,
       "nebraskaPoints": null,
       "opponentPoints": null,
-      "note": "No matching game found yet"
+      "note": null
     }
   ],
   "standings": [
