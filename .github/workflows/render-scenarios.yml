@@ -1,0 +1,55 @@
+name: Render scenarios PNG
+
+on:
+  push:
+    branches: [main]
+    paths: [scenarios.html, .github/workflows/render-scenarios.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-scenarios
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: Render PNG
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              b = p.chromium.launch()
+              pg = b.new_page(viewport={"width": 1100, "height": 700}, device_scale_factor=2)
+              pg.goto("file://" + __import__("os").path.abspath("scenarios.html"), wait_until="networkidle")
+              pg.wait_for_timeout(1500)
+              pg.screenshot(path="scenarios.png", full_page=True)
+              b.close()
+          PY
+      - name: Commit PNG
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp scenarios.png /tmp/scenarios.png
+          for i in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/scenarios.png scenarios.png
+            git add scenarios.png
+            git diff --cached --quiet && exit 0
+            git commit -m "Render scenarios graphic"
+            git push origin HEAD:main && exit 0
+            sleep 3
+          done
+          exit 1
