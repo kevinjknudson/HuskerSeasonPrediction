@@ -3,7 +3,7 @@ name: Render scenarios PNG
 on:
   push:
     branches: [main]
-    paths: [scenarios.html, .github/workflows/render-scenarios.yml]
+    paths: [scenarios.html, final-standings.html, .github/workflows/render-scenarios.yml]
   workflow_dispatch:
 
 permissions:
@@ -28,27 +28,31 @@ jobs:
       - name: Render PNG
         run: |
           python - <<'PY'
+          import os
           from playwright.sync_api import sync_playwright
           with sync_playwright() as p:
               b = p.chromium.launch()
-              pg = b.new_page(viewport={"width": 1100, "height": 700}, device_scale_factor=2)
-              pg.goto("file://" + __import__("os").path.abspath("scenarios.html"), wait_until="networkidle")
-              pg.wait_for_timeout(1500)
-              pg.screenshot(path="scenarios.png", full_page=True)
+              for name in ("scenarios", "final-standings"):
+                  if not os.path.exists(name + ".html"):
+                      continue
+                  pg = b.new_page(viewport={"width": 1100, "height": 700}, device_scale_factor=2)
+                  pg.goto("file://" + os.path.abspath(name + ".html"), wait_until="networkidle")
+                  pg.wait_for_timeout(1500)
+                  pg.screenshot(path=name + ".png", full_page=True)
               b.close()
           PY
       - name: Commit PNG
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp scenarios.png /tmp/scenarios.png
+          mkdir -p /tmp/out && cp scenarios.png final-standings.png /tmp/out/
           for i in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
-            cp /tmp/scenarios.png scenarios.png
-            git add scenarios.png
+            cp /tmp/out/*.png .
+            git add scenarios.png final-standings.png
             git diff --cached --quiet && exit 0
-            git commit -m "Render scenarios graphic"
+            git commit -m "Render graphics"
             git push origin HEAD:main && exit 0
             sleep 3
           done
